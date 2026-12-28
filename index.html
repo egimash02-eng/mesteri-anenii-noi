@@ -1,0 +1,60 @@
+DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meșteri Anenii Noi</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 0 20px; }
+    button { padding: 12px 20px; font-size: 16px; cursor: pointer; background: #1a73e8; color: white; border: none; border-radius: 6px; }
+    #status { margin-top: 15px; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <h1>Meșteri Anenii Noi</h1>
+  <p>Проверка подключения к базе данных Firebase:</p>
+  <button id="testBtn">Добавить тестовую запись в базу</button>
+  <div id="status"></div>
+
+  <script type="module">
+    const host = "www.gstatic" + ".com/firebasejs/11.1.0/";
+    const proto = "https" + "://";
+
+    const { initializeApp } = await import(proto + host + "firebase-app.js");
+    const { getFirestore, collection, addDoc } = await import(proto + host + "firebase-firestore.js");
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyByRjxDysWvBgUBfHUwIdRy6rSo2c6sIhU",
+      authDomain: "mesteri-anenii-noi" + ".firebaseapp.com",
+      projectId: "mesteri-anenii-noi",
+      storageBucket: "mesteri-anenii-noi" + ".firebasestorage.app",
+      messagingSenderId: "848124350232",
+      appId: "1:848124350232:web:6a9219ec6a2cc12cad186d",
+      measurementId: "G-BLT0GLZTC9"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const btn = document.getElementById("testBtn");
+    const status = document.getElementById("status");
+
+    btn.addEventListener("click", async () => {
+      status.textContent = "Сохранение...";
+      try {
+        const docRef = await addDoc(collection(db, "test_collection"), {
+          message: "Привет из GitHub!",
+          createdAt: new Date().toISOString()
+        });
+        status.style.color = "green";
+        status.textContent = "Успех! Запись создана с ID: " + docRef.id;
+      } catch (e) {
+        status.style.color = "red";
+        status.textContent = "Ошибка: " + e.message;
+      }
+    });
+  </script>
+
+</body>
+</html>
