@@ -5,65 +5,96 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Meșteri Anenii Noi — Meșteri și Comenzi</title>
   <style>
-    :root { --primary: #1a73e8; --bg: #f4f6f9; --card: #ffffff; --text: #1f2937; --muted: #6b7280; }
+    :root { --primary: #1d4ed8; --primary-dark: #1e3a8a; --accent: #059669; --bg: #eef2f6; --card: #ffffff; --text: #111827; --muted: #4b5563; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
-    header { background: var(--card); border-bottom: 1px solid #e5e7eb; padding: 12px 16px; position: sticky; top: 0; z-index: 10; }
-    .nav-wrap { max-width: 960px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .logo { font-size: 18px; font-weight: 800; color: var(--primary); }
-    .controls { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-    .lang-btn { background: #eef2ff; color: var(--primary); border: 1px solid #c7d2fe; padding: 6px 10px; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 13px; }
-    .renew-btn { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; padding: 7px 11px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px; }
-    .add-btn { background: var(--primary); color: #fff; border: none; padding: 8px 13px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px; }
-    .order-add-btn { background: #059669; color: #fff; border: none; padding: 8px 13px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px; }
-    .container { max-width: 960px; margin: 16px auto; padding: 0 16px; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header { background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); border-bottom: 1px solid #e2e8f0; padding: 12px 16px; position: sticky; top: 0; z-index: 20; }
+    .nav-wrap { max-width: 980px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .logo { font-size: 19px; font-weight: 800; color: var(--primary-dark); display: flex; align-items: center; gap: 6px; }
+    .controls { display: flex; gap: 6px; align-items: center; }
+    .lang-btn { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; padding: 6px 12px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13px; }
+    .renew-btn { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; padding: 7px 11px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 13px; }
 
-    /* Вкладки Мастера / Заказы */
-    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; background: #e5e7eb; padding: 4px; border-radius: 10px; }
-    .tab-btn { padding: 10px; border: none; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; background: transparent; color: #4b5563; }
-    .tab-btn.active { background: var(--card); color: var(--primary); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
-
-    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; flex-wrap: wrap; }
-    .filters { background: var(--card); padding: 14px; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
-    @media (max-width: 600px) { .filters { grid-template-columns: 1fr; } }
-    select, input, textarea { width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; font-family: inherit; }
+    /* Banner Hero vizibil pentru clienți și meșteri */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #0d9488 100%);
+      color: #ffffff;
+      padding: 28px 16px 34px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(30, 58, 138, 0.18);
+    }
+    .hero-inner { max-width: 820px; margin: 0 auto; }
+    .hero h1 { font-size: 26px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.3px; }
+    .hero p { font-size: 15px; color: #e0f2fe; margin-bottom: 20px; max-width: 640px; margin-left: auto; margin-right: auto; }
+    .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 640px; margin: 0 auto; }
+    @media (max-width: 600px) { .hero-actions { grid-template-columns: 1fr; } .hero h1 { font-size: 22px; } }
     
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
-    .card { background: var(--card); border-radius: 12px; padding: 18px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between; }
+    .hero-card-btn {
+      border: none; border-radius: 12px; padding: 14px 16px; cursor: pointer; text-align: left;
+      display: flex; flex-direction: column; gap: 4px; transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .hero-card-btn:active { transform: scale(0.98); }
+    .hero-card-btn.client { background: #ffffff; color: #065f46; border-left: 5px solid #10b981; }
+    .hero-card-btn.master { background: #ffffff; color: #1e3a8a; border-left: 5px solid #2563eb; }
+    .hero-btn-title { font-size: 16px; font-weight: 800; }
+    .hero-btn-sub { font-size: 12px; color: #4b5563; font-weight: 500; }
+
+    .container { max-width: 980px; margin: -18px auto 30px; padding: 0 16px; position: relative; z-index: 5; }
+
+    /* Taburi mari vizibile */
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; background: #ffffff; padding: 6px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .tab-btn { padding: 11px; border: none; border-radius: 9px; font-size: 15px; font-weight: 700; cursor: pointer; background: transparent; color: #4b5563; transition: 0.2s; }
+    .tab-btn.active { background: var(--primary); color: #ffffff; box-shadow: 0 2px 6px rgba(29, 78, 216, 0.3); }
+    .tab-btn.active.orders-tab { background: var(--accent); box-shadow: 0 2px 6px rgba(5, 150, 105, 0.3); }
+
+    .filters { background: var(--card); padding: 14px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; border: 1px solid #e2e8f0; }
+    @media (max-width: 600px) { .filters { grid-template-columns: 1fr; } }
+    select, input, textarea { width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; font-family: inherit; background: #f8fafc; }
+    
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border-radius: 14px; padding: 18px; box-shadow: 0 3px 10px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; display: flex; flex-direction: column; justify-content: space-between; }
     .badge-row { display: flex; justify-content: space-between; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
-    .badge { font-size: 12px; font-weight: 600; padding: 4px 8px; border-radius: 6px; background: #e0f2fe; color: #0369a1; }
+    .badge { font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 6px; background: #dbeafe; color: #1e40af; }
     .badge.order { background: #d1fae5; color: #065f46; }
-    .badge.loc { background: #f3f4f6; color: #374151; }
-    .master-name { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    .badge.loc { background: #f1f5f9; color: #334155; }
+    .master-name { font-size: 18px; font-weight: 800; margin-bottom: 4px; color: #0f172a; }
     .date-small { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
-    .master-desc { font-size: 14px; color: #4b5563; margin-bottom: 16px; white-space: pre-line; }
-    .actions { display: flex; gap: 8px; border-top: 1px solid #f3f4f6; padding-top: 12px; }
-    .btn-call { flex: 1; text-align: center; background: #10b981; color: #fff; text-decoration: none; padding: 9px; border-radius: 8px; font-weight: 600; font-size: 14px; }
-    .btn-msg { flex: 1; text-align: center; background: #7c3aed; color: #fff; text-decoration: none; padding: 9px; border-radius: 8px; font-weight: 600; font-size: 14px; }
+    .master-desc { font-size: 14px; color: #334155; margin-bottom: 16px; white-space: pre-line; }
+    .actions { display: flex; gap: 8px; border-top: 1px solid #f1f5f9; padding-top: 12px; }
+    .btn-call { flex: 1; text-align: center; background: #10b981; color: #fff; text-decoration: none; padding: 10px; border-radius: 8px; font-weight: 700; font-size: 14px; }
+    .btn-msg { flex: 1; text-align: center; background: #7c3aed; color: #fff; text-decoration: none; padding: 10px; border-radius: 8px; font-weight: 700; font-size: 14px; }
     .btn-msg.wa { background: #25d366; }
 
-    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 50; overflow-y: auto; padding: 20px 12px; }
-    .modal { background: var(--card); max-width: 480px; margin: 20px auto; border-radius: 14px; padding: 22px; position: relative; }
-    .close-modal { position: absolute; right: 16px; top: 14px; font-size: 24px; background: none; border: none; cursor: pointer; color: var(--muted); }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); z-index: 50; overflow-y: auto; padding: 20px 12px; }
+    .modal { background: var(--card); max-width: 480px; margin: 20px auto; border-radius: 16px; padding: 22px; position: relative; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+    .close-modal { position: absolute; right: 16px; top: 14px; font-size: 26px; background: none; border: none; cursor: pointer; color: var(--muted); }
     .form-group { margin-bottom: 12px; }
-    .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; color: #334155; }
     .mia-card { background: #f0fdf4; border: 1.5px solid #86efac; padding: 14px; border-radius: 10px; margin: 14px 0; color: #14532d; }
     .mia-title { font-weight: 800; font-size: 15px; margin-bottom: 6px; }
     .price-line { font-size: 15px; margin: 4px 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .old-price { text-decoration: line-through; color: #dc2626; font-weight: 600; font-size: 14px; }
     .new-price { background: #16a34a; color: #fff; padding: 2px 8px; border-radius: 6px; font-weight: 800; font-size: 15px; }
     .mia-row { display: flex; justify-content: space-between; align-items: center; background: #ffffff; padding: 8px 12px; border-radius: 8px; border: 1px solid #bbf7d0; margin: 8px 0; font-size: 15px; font-weight: 700; }
-    .copy-btn { background: #16a34a; color: #fff; border: none; padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .copy-btn { background: #16a34a; color: #fff; border: none; padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .mia-note { font-size: 12px; color: #166534; }
-    .submit-btn { width: 100%; background: var(--primary); color: #fff; border: none; padding: 12px; border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer; }
-    .empty { text-align: center; padding: 40px 20px; color: var(--muted); grid-column: 1 / -1; }
-    .found-card { background: #f9fafb; border: 1px solid #e5e7eb; padding: 14px; border-radius: 10px; margin-top: 12px; }
+    .submit-btn { width: 100%; background: var(--primary); color: #fff; border: none; padding: 12px; border-radius: 9px; font-size: 16px; font-weight: 700; cursor: pointer; }
+    .empty { text-align: center; padding: 45px 20px; color: var(--muted); grid-column: 1 / -1; background: rgba(255,255,255,0.8); border-radius: 12px; font-weight: 500; }
+    .found-card { background: #f8fafc; border: 1px solid #cbd5e1; padding: 14px; border-radius: 10px; margin-top: 12px; }
   </style>
 </head>
 <body>
 <header>
   <div class="nav-wrap">
-    <div class="logo">Meșteri Anenii Noi</div>
+    <div class="logo">🛠️ Meșteri Anenii Noi</div>
     <div class="controls">
       <button class="lang-btn" id="langToggle">RU</button>
       <button class="renew-btn" id="openRenewBtn" data-i18n="renewBtn">↻ Abonament (30 zile)</button>
@@ -71,18 +102,28 @@
   </div>
 </header>
 
+<section class="hero">
+  <div class="hero-inner">
+    <h1 data-i18n="heroTitle">Găsește un meșter de încredere în raionul Anenii Noi</h1>
+    <p data-i18n="heroSub">Platformă comună pentru locuitorii raionului și specialiști: plasează o comandă gratuit sau înregistrează-ți serviciile.</p>
+    
+    <div class="hero-actions">
+      <button class="hero-card-btn client" id="openOrderBtn">
+        <span class="hero-btn-title" data-i18n="heroClientTitle">📋 Pentru clienți: Plasează comandă</span>
+        <span class="hero-btn-sub" data-i18n="heroClientSub">Gratuit • Meșterii te vor contacta direct</span>
+      </button>
+      <button class="hero-card-btn master" id="openFormBtn">
+        <span class="hero-btn-title" data-i18n="heroMasterTitle">👷 Pentru meșteri: Adaugă profil</span>
+        <span class="hero-btn-sub" data-i18n="heroMasterSub">Primește clienți din tot raionul (30 zile)</span>
+      </button>
+    </div>
+  </div>
+</section>
+
 <div class="container">
   <div class="tabs">
-    <button class="tab-btn active" id="tabMasters" data-i18n="tabMasters">👷 Meșteri</button>
-    <button class="tab-btn" id="tabOrders" data-i18n="tabOrders">📋 Comenzi clienți</button>
-  </div>
-
-  <div class="top-bar">
-    <h3 id="sectionHeading" data-i18n="headMasters">Catalogul meșterilor</h3>
-    <div>
-      <button class="add-btn" id="openFormBtn" data-i18n="addBtn">+ Înregistrare meșter</button>
-      <button class="order-add-btn" id="openOrderBtn" style="display:none;" data-i18n="addOrderBtn">+ Plasează o comandă</button>
-    </div>
+    <button class="tab-btn active" id="tabMasters" data-i18n="tabMasters">👷 Catalog Meșteri</button>
+    <button class="tab-btn" id="tabOrders" data-i18n="tabOrders">📋 Comenzi Clienți</button>
   </div>
 
   <div class="filters">
@@ -95,7 +136,7 @@
   </div>
 </div>
 
-<!-- Окно 1: Анкета мастера (платная подписка MIA) -->
+<!-- Fereastra 1: Înregistrare meșter -->
 <div class="modal-backdrop" id="modalBackdrop">
   <div class="modal">
     <button class="close-modal" id="closeModalBtn">&times;</button>
@@ -125,7 +166,7 @@
   </div>
 </div>
 
-<!-- Окно 2: Новый заказ от клиента (бесплатно) -->
+<!-- Fereastra 2: Comandă nouă de la client -->
 <div class="modal-backdrop" id="orderBackdrop">
   <div class="modal">
     <button class="close-modal" id="closeOrderBtn">&times;</button>
@@ -149,7 +190,7 @@
   </div>
 </div>
 
-<!-- Окно 3: Продление подписки мастера -->
+<!-- Fereastra 3: Prelungire abonament -->
 <div class="modal-backdrop" id="renewBackdrop">
   <div class="modal">
     <button class="close-modal" id="closeRenewBtn">&times;</button>
@@ -157,7 +198,7 @@
     <p style="font-size: 14px; color: var(--muted); margin-bottom: 12px;" data-i18n="renewHint">Introduceți numărul de telefon indicat la înregistrare pentru a prelungi abonamentul cu 30 de zile:</p>
     <div style="display: flex; gap: 8px;">
       <input type="tel" id="searchPhoneInput" placeholder="069123456">
-      <button type="button" class="add-btn" id="findProfileBtn" data-i18n="findBtn">Caută</button>
+      <button type="button" class="submit-btn" style="width:auto; padding:0 16px;" id="findProfileBtn" data-i18n="findBtn">Caută</button>
     </div>
     <div id="renewResult"></div>
   </div>
@@ -195,9 +236,13 @@
 
   const i18n = {
     ro: {
-      tabMasters: "👷 Meșteri", tabOrders: "📋 Comenzi clienți",
-      headMasters: "Catalogul meșterilor", headOrders: "Comenzi active de la clienți",
-      addBtn: "+ Înregistrare meșter", addOrderBtn: "+ Plasează o comandă",
+      heroTitle: "Găsește un meșter de încredere în raionul Anenii Noi",
+      heroSub: "Platformă comună pentru locuitorii raionului și specialiști: plasează o comandă gratuit sau înregistrează-ți serviciile.",
+      heroClientTitle: "📋 Pentru clienți: Plasează comandă",
+      heroClientSub: "Gratuit • Meșterii te vor contacta direct",
+      heroMasterTitle: "👷 Pentru meșteri: Adaugă profil",
+      heroMasterSub: "Primește clienți din tot raionul (30 zile)",
+      tabMasters: "👷 Catalog Meșteri", tabOrders: "📋 Comenzi Clienți",
       renewBtn: "↻ Abonament (30 zile)", loading: "Se încarcă...",
       emptyMasters: "Nu au fost găsiți meșteri activi.", emptyOrders: "Nu sunt comenzi active momentan.",
       allCats: "Toate categoriile", allLocs: "Toate localitățile", call: "Sună",
@@ -215,9 +260,13 @@
       extendedOk: "Abonamentul a fost prelungit până la "
     },
     ru: {
-      tabMasters: "👷 Мастера", tabOrders: "📋 Заказы клиентов",
-      headMasters: "Каталог мастеров", headOrders: "Активные заказы от жителей района",
-      addBtn: "+ Анкета мастера", addOrderBtn: "+ Добавить заказ",
+      heroTitle: "Найдите проверенного мастера в районе Новые Анены",
+      heroSub: "Единая платформа для жителей района и специалистов: разместите заказ бесплатно или добавьте свою анкету.",
+      heroClientTitle: "📋 Для клиентов: Оставить заказ",
+      heroClientSub: "Бесплатно • Мастера свяжутся с вами сами",
+      heroMasterTitle: "👷 Для мастеров: Добавить анкету",
+      heroMasterSub: "Получайте заказы по всему району (30 дней)",
+      tabMasters: "👷 Каталог мастеров", tabOrders: "📋 Заказы клиентов",
       renewBtn: "↻ Подписка (30 дней)", loading: "Загрузка...",
       emptyMasters: "Активных мастеров пока нет.", emptyOrders: "Активных заказов пока нет.",
       allCats: "Все категории услуг", allLocs: "Все населённые пункты", call: "Позвонить",
@@ -289,7 +338,6 @@
       const key = el.getAttribute("data-i18n");
       if (i18n[currentLang][key]) el.textContent = i18n[currentLang][key];
     });
-    document.getElementById("sectionHeading").textContent = currentTab === "masters" ? i18n[currentLang].headMasters : i18n[currentLang].headOrders;
     populateSelects();
     renderCurrentList();
   }
@@ -297,10 +345,9 @@
   function switchTab(tab) {
     currentTab = tab;
     document.getElementById("tabMasters").classList.toggle("active", tab === "masters");
-    document.getElementById("tabOrders").classList.toggle("active", tab === "orders");
-    document.getElementById("openFormBtn").style.display = tab === "masters" ? "inline-block" : "none";
-    document.getElementById("openOrderBtn").style.display = tab === "orders" ? "inline-block" : "none";
-    document.getElementById("sectionHeading").textContent = tab === "masters" ? i18n[currentLang].headMasters : i18n[currentLang].headOrders;
+    const ordTab = document.getElementById("tabOrders");
+    ordTab.classList.toggle("active", tab === "orders");
+    ordTab.classList.toggle("orders-tab", tab === "orders");
     renderCurrentList();
   }
 
@@ -383,6 +430,7 @@
       alert(i18n[currentLang].successAlert);
       document.getElementById("masterForm").reset();
       modal.style.display = "none";
+      switchTab("masters");
       await loadAllData();
     } catch (err) { alert("Error: " + err.message); } finally { btn.disabled = false; }
   });
@@ -401,6 +449,7 @@
       alert(i18n[currentLang].orderSuccess);
       document.getElementById("orderForm").reset();
       orderModal.style.display = "none";
+      switchTab("orders");
       await loadAllData();
     } catch (err) { alert("Error: " + err.message); } finally { btn.disabled = false; }
   });
