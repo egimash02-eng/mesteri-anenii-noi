@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Meșteri Anenii Noi — Каталог мастеров</title>
+  <title>Meșteri Anenii Noi — Meșteri și Comenzi</title>
   <style>
     :root { --primary: #1a73e8; --bg: #f4f6f9; --card: #ffffff; --text: #1f2937; --muted: #6b7280; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -14,22 +14,34 @@
     .controls { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
     .lang-btn { background: #eef2ff; color: var(--primary); border: 1px solid #c7d2fe; padding: 6px 10px; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 13px; }
     .renew-btn { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; padding: 7px 11px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px; }
-    .add-btn { background: var(--primary); color: #fff; border: none; padding: 7px 12px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px; }
-    .container { max-width: 960px; margin: 20px auto; padding: 0 16px; }
-    .filters { background: var(--card); padding: 14px; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+    .add-btn { background: var(--primary); color: #fff; border: none; padding: 8px 13px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px; }
+    .order-add-btn { background: #059669; color: #fff; border: none; padding: 8px 13px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px; }
+    .container { max-width: 960px; margin: 16px auto; padding: 0 16px; }
+
+    /* Вкладки Мастера / Заказы */
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; background: #e5e7eb; padding: 4px; border-radius: 10px; }
+    .tab-btn { padding: 10px; border: none; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; background: transparent; color: #4b5563; }
+    .tab-btn.active { background: var(--card); color: var(--primary); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; flex-wrap: wrap; }
+    .filters { background: var(--card); padding: 14px; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
     @media (max-width: 600px) { .filters { grid-template-columns: 1fr; } }
     select, input, textarea { width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; font-family: inherit; }
+    
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
     .card { background: var(--card); border-radius: 12px; padding: 18px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between; }
     .badge-row { display: flex; justify-content: space-between; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
     .badge { font-size: 12px; font-weight: 600; padding: 4px 8px; border-radius: 6px; background: #e0f2fe; color: #0369a1; }
+    .badge.order { background: #d1fae5; color: #065f46; }
     .badge.loc { background: #f3f4f6; color: #374151; }
-    .master-name { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+    .master-name { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    .date-small { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
     .master-desc { font-size: 14px; color: #4b5563; margin-bottom: 16px; white-space: pre-line; }
     .actions { display: flex; gap: 8px; border-top: 1px solid #f3f4f6; padding-top: 12px; }
     .btn-call { flex: 1; text-align: center; background: #10b981; color: #fff; text-decoration: none; padding: 9px; border-radius: 8px; font-weight: 600; font-size: 14px; }
     .btn-msg { flex: 1; text-align: center; background: #7c3aed; color: #fff; text-decoration: none; padding: 9px; border-radius: 8px; font-weight: 600; font-size: 14px; }
     .btn-msg.wa { background: #25d366; }
+
     .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 50; overflow-y: auto; padding: 20px 12px; }
     .modal { background: var(--card); max-width: 480px; margin: 20px auto; border-radius: 14px; padding: 22px; position: relative; }
     .close-modal { position: absolute; right: 16px; top: 14px; font-size: 24px; background: none; border: none; cursor: pointer; color: var(--muted); }
@@ -49,28 +61,41 @@
   </style>
 </head>
 <body>
-
 <header>
   <div class="nav-wrap">
     <div class="logo">Meșteri Anenii Noi</div>
     <div class="controls">
       <button class="lang-btn" id="langToggle">RU</button>
       <button class="renew-btn" id="openRenewBtn" data-i18n="renewBtn">↻ Abonament (30 zile)</button>
-      <button class="add-btn" id="openFormBtn" data-i18n="addBtn">+ Adaugă anunț</button>
     </div>
   </div>
 </header>
 
 <div class="container">
+  <div class="tabs">
+    <button class="tab-btn active" id="tabMasters" data-i18n="tabMasters">👷 Meșteri</button>
+    <button class="tab-btn" id="tabOrders" data-i18n="tabOrders">📋 Comenzi clienți</button>
+  </div>
+
+  <div class="top-bar">
+    <h3 id="sectionHeading" data-i18n="headMasters">Catalogul meșterilor</h3>
+    <div>
+      <button class="add-btn" id="openFormBtn" data-i18n="addBtn">+ Înregistrare meșter</button>
+      <button class="order-add-btn" id="openOrderBtn" style="display:none;" data-i18n="addOrderBtn">+ Plasează o comandă</button>
+    </div>
+  </div>
+
   <div class="filters">
     <select id="filterCategory"></select>
     <select id="filterLocation"></select>
   </div>
-  <div class="grid" id="mastersGrid">
-    <div class="empty" data-i18n="loading">Se încarcă meșterii...</div>
+
+  <div class="grid" id="mainGrid">
+    <div class="empty" data-i18n="loading">Se încarcă...</div>
   </div>
 </div>
 
+<!-- Окно 1: Анкета мастера (платная подписка MIA) -->
 <div class="modal-backdrop" id="modalBackdrop">
   <div class="modal">
     <button class="close-modal" id="closeModalBtn">&times;</button>
@@ -100,6 +125,31 @@
   </div>
 </div>
 
+<!-- Окно 2: Новый заказ от клиента (бесплатно) -->
+<div class="modal-backdrop" id="orderBackdrop">
+  <div class="modal">
+    <button class="close-modal" id="closeOrderBtn">&times;</button>
+    <h2 style="margin-bottom: 14px;" data-i18n="orderFormTitle">Plasează o comandă (Gratuit)</h2>
+    <form id="orderForm">
+      <div class="form-group"><label data-i18n="lblClientName">Numele dvs. *</label><input type="text" id="oName" required></div>
+      <div class="form-group"><label data-i18n="lblPhone">Număr de telefon *</label><input type="tel" id="oPhone" placeholder="069123456" required></div>
+      <div class="form-group">
+        <label data-i18n="lblMessenger">Viber sau WhatsApp</label>
+        <select id="oMessenger">
+          <option value="viber">Viber</option>
+          <option value="whatsapp">WhatsApp</option>
+          <option value="none" data-i18n="optNone">Doar apel telefonic</option>
+        </select>
+      </div>
+      <div class="form-group"><label data-i18n="lblCategory">De ce meșter aveți nevoie? *</label><select id="oCategory" required></select></div>
+      <div class="form-group"><label data-i18n="lblLocation">Localitatea din raion *</label><select id="oLocation" required></select></div>
+      <div class="form-group"><label data-i18n="lblOrderDesc">Ce trebuie de făcut? (Descriere) *</label><textarea id="oDesc" rows="3" required></textarea></div>
+      <button type="submit" class="submit-btn" style="background:#059669;" id="submitOrderBtn" data-i18n="submitOrderBtn">Publică comanda gratuit</button>
+    </form>
+  </div>
+</div>
+
+<!-- Окно 3: Продление подписки мастера -->
 <div class="modal-backdrop" id="renewBackdrop">
   <div class="modal">
     <button class="close-modal" id="closeRenewBtn">&times;</button>
@@ -141,36 +191,51 @@
   const db = getFirestore(app);
 
   let currentLang = "ro";
+  let currentTab = "masters";
+
   const i18n = {
     ro: {
-      addBtn: "+ Adaugă anunț", renewBtn: "↻ Abonament (30 zile)", loading: "Se încarcă meșterii...",
-      empty: "Nu au fost găsiți meșteri activi.", allCats: "Toate categoriile", allLocs: "Toate localitățile",
-      call: "Sună", formTitle: "Adaugă profil de meșter", lblName: "Numele meșterului *",
-      lblPhone: "Telefon (ex: 069123456) *", lblMessenger: "Viber sau WhatsApp", optNone: "Fără messenger",
+      tabMasters: "👷 Meșteri", tabOrders: "📋 Comenzi clienți",
+      headMasters: "Catalogul meșterilor", headOrders: "Comenzi active de la clienți",
+      addBtn: "+ Înregistrare meșter", addOrderBtn: "+ Plasează o comandă",
+      renewBtn: "↻ Abonament (30 zile)", loading: "Se încarcă...",
+      emptyMasters: "Nu au fost găsiți meșteri activi.", emptyOrders: "Nu sunt comenzi active momentan.",
+      allCats: "Toate categoriile", allLocs: "Toate localitățile", call: "Sună",
+      formTitle: "Adaugă profil de meșter", lblName: "Numele meșterului *",
+      lblPhone: "Număr de telefon *", lblMessenger: "Viber sau WhatsApp", optNone: "Doar apel telefonic",
       lblCategory: "Categoria serviciilor *", lblLocation: "Localitatea din raion *", lblDesc: "Descrierea lucrărilor *",
       miaHeader: "💳 Achitare abonament prin MIA (30 zile)", miaPriceLabel: "Preț cu reducere:", copyBtn: "Copiază numărul",
       miaHint: "Transferați 170 MDL prin MIA la numărul +37360880713 (indicați numărul dvs. în comentariu), apoi apăsați butonul de mai jos.",
-      submitBtn: "Am achitat 170 MDL (MIA) — Publică", successAlert: "Anunțul a fost publicat pentru 30 de zile! Mulțumim pentru achitarea prin MIA.",
-      renewTitle: "Prelungire abonament (+30 zile)", renewHint: "Introduceți numărul dvs. de telefon pentru a găsi profilul și a prelungi termenul cu 30 de zile:",
+      submitBtn: "Am achitat 170 MDL (MIA) — Publică", successAlert: "Profilul a fost publicat pentru 30 de zile!",
+      orderFormTitle: "Plasează o comandă (Gratuit)", lblClientName: "Numele dvs. *", lblOrderDesc: "Ce trebuie de făcut? *",
+      submitOrderBtn: "Publică comanda gratuit", orderSuccess: "Comanda dvs. a fost publicată!",
+      renewTitle: "Prelungire abonament (+30 zile)", renewHint: "Introduceți numărul de telefon pentru a prelungi cu 30 de zile:",
       findBtn: "Caută", notFound: "Profilul cu acest număr nu a fost găsit.", activeUntil: "Activ până la:",
       expired: "Termen expirat", extendNow: "Am achitat 170 MDL (MIA) — Prelungește cu 30 zile",
-      extendedOk: "Succes! Abonamentul a fost prelungit cu 30 de zile (până la "
+      extendedOk: "Abonamentul a fost prelungit până la "
     },
     ru: {
-      addBtn: "+ Добавить анкету", renewBtn: "↻ Подписка (30 дней)", loading: "Загрузка мастеров...",
-      empty: "Активных мастеров по выбранным фильтрам пока нет.", allCats: "Все категории услуг", allLocs: "Все населённые пункты",
-      call: "Позвонить", formTitle: "Анкета мастера", lblName: "Имя мастера *",
-      lblPhone: "Телефон (напр. 069123456) *", lblMessenger: "Viber или WhatsApp", optNone: "Только звонки",
+      tabMasters: "👷 Мастера", tabOrders: "📋 Заказы клиентов",
+      headMasters: "Каталог мастеров", headOrders: "Активные заказы от жителей района",
+      addBtn: "+ Анкета мастера", addOrderBtn: "+ Добавить заказ",
+      renewBtn: "↻ Подписка (30 дней)", loading: "Загрузка...",
+      emptyMasters: "Активных мастеров пока нет.", emptyOrders: "Активных заказов пока нет.",
+      allCats: "Все категории услуг", allLocs: "Все населённые пункты", call: "Позвонить",
+      formTitle: "Анкета мастера", lblName: "Имя мастера *",
+      lblPhone: "Номер телефона *", lblMessenger: "Viber или WhatsApp", optNone: "Только звонки",
       lblCategory: "Категория услуг *", lblLocation: "Населённый пункт района *", lblDesc: "Описание работ *",
       miaHeader: "💳 Оплата подписки через MIA (30 дней)", miaPriceLabel: "Цена со скидкой:", copyBtn: "Копировать номер",
-      miaHint: "Сделайте перевод 170 MDL через MIA на номер +37360880713 (укажите свой номер в комментарии), затем нажмите кнопку ниже.",
-      submitBtn: "Я оплатил 170 MDL (MIA) — Опубликовать", successAlert: "Анкета опубликована на 30 дней! Спасибо за оплату через MIA.",
-      renewTitle: "Продление подписки (+30 дней)", renewHint: "Введите ваш номер телефона, указанный при регистрации, чтобы продлить анкету на 30 дней:",
-      findBtn: "Найти", notFound: "Анкета с таким номером телефона не найдена.", activeUntil: "Активна до:",
-      expired: "Срок подписки истёк", extendNow: "Я оплатил 170 MDL (MIA) — Продлить на 30 дней",
-      extendedOk: "Готово! Подписка продлена на 30 дней (до "
+      miaHint: "Переведите 170 MDL через MIA на номер +37360880713 (укажите свой номер в комментарии), затем нажмите кнопку ниже.",
+      submitBtn: "Я оплатил 170 MDL (MIA) — Опубликовать", successAlert: "Анкета опубликована на 30 дней!",
+      orderFormTitle: "Разместить заказ (Бесплатно)", lblClientName: "Ваше имя *", lblOrderDesc: "Что нужно сделать? (Описание) *",
+      submitOrderBtn: "Опубликовать заказ бесплатно", orderSuccess: "Ваш заказ опубликован!",
+      renewTitle: "Продление подписки (+30 дней)", renewHint: "Введите ваш номер телефона для продления на 30 дней:",
+      findBtn: "Найти", notFound: "Анкета с таким номером не найдена.", activeUntil: "Активна до:",
+      expired: "Срок истёк", extendNow: "Я оплатил 170 MDL (MIA) — Продлить на 30 дней",
+      extendedOk: "Подписка продлена до "
     }
   };
+
   const categories = [
     { id: "santehnica", ro: "Instalator / Sanitar", ru: "Сантехник" },
     { id: "electrica", ro: "Electrician", ru: "Электрик" },
@@ -190,6 +255,7 @@
   ];
 
   let allMasters = [];
+  let allOrders = [];
 
   function formatPhone(raw) {
     let digits = raw.replace(/\D/g, "");
@@ -199,19 +265,22 @@
   }
 
   function populateSelects() {
+    const catOpts = categories.map(c => `<option value="${c.id}">${c[currentLang]}</option>`).join("");
+    const locOpts = locations.map(l => `<option value="${l}">${l}</option>`).join("");
+
     const fCat = document.getElementById("filterCategory");
-    const mCat = document.getElementById("fCategory");
     const curCat = fCat.value;
-    fCat.innerHTML = `<option value="">${i18n[currentLang].allCats}</option>` + categories.map(c => `<option value="${c.id}">${c[currentLang]}</option>`).join("");
+    fCat.innerHTML = `<option value="">${i18n[currentLang].allCats}</option>` + catOpts;
     fCat.value = curCat;
-    mCat.innerHTML = categories.map(c => `<option value="${c.id}">${c[currentLang]}</option>`).join("");
+    document.getElementById("fCategory").innerHTML = catOpts;
+    document.getElementById("oCategory").innerHTML = catOpts;
 
     const fLoc = document.getElementById("filterLocation");
-    const mLoc = document.getElementById("fLocation");
     const curLoc = fLoc.value;
-    fLoc.innerHTML = `<option value="">${i18n[currentLang].allLocs}</option>` + locations.map(l => `<option value="${l}">${l}</option>`).join("");
+    fLoc.innerHTML = `<option value="">${i18n[currentLang].allLocs}</option>` + locOpts;
     fLoc.value = curLoc;
-    mLoc.innerHTML = locations.map(l => `<option value="${l}">${l}</option>`).join("");
+    document.getElementById("fLocation").innerHTML = locOpts;
+    document.getElementById("oLocation").innerHTML = locOpts;
   }
 
   function applyLanguage() {
@@ -220,62 +289,83 @@
       const key = el.getAttribute("data-i18n");
       if (i18n[currentLang][key]) el.textContent = i18n[currentLang][key];
     });
+    document.getElementById("sectionHeading").textContent = currentTab === "masters" ? i18n[currentLang].headMasters : i18n[currentLang].headOrders;
     populateSelects();
-    renderMasters();
+    renderCurrentList();
   }
 
-  function renderMasters() {
-    const grid = document.getElementById("mastersGrid");
+  function switchTab(tab) {
+    currentTab = tab;
+    document.getElementById("tabMasters").classList.toggle("active", tab === "masters");
+    document.getElementById("tabOrders").classList.toggle("active", tab === "orders");
+    document.getElementById("openFormBtn").style.display = tab === "masters" ? "inline-block" : "none";
+    document.getElementById("openOrderBtn").style.display = tab === "orders" ? "inline-block" : "none";
+    document.getElementById("sectionHeading").textContent = tab === "masters" ? i18n[currentLang].headMasters : i18n[currentLang].headOrders;
+    renderCurrentList();
+  }
+
+  function renderCards(items, isOrder) {
+    const grid = document.getElementById("mainGrid");
     const selCat = document.getElementById("filterCategory").value;
     const selLoc = document.getElementById("filterLocation").value;
     const now = new Date().toISOString();
 
-    const filtered = allMasters.filter(m => {
-      if (!m.expiresAt || m.expiresAt < now) return false;
-      if (selCat && m.category !== selCat) return false;
-      if (selLoc && m.location !== selLoc) return false;
+    const filtered = items.filter(item => {
+      if (!isOrder && (!item.expiresAt || item.expiresAt < now)) return false;
+      if (selCat && item.category !== selCat) return false;
+      if (selLoc && item.location !== selLoc) return false;
       return true;
     });
 
     if (filtered.length === 0) {
-      grid.innerHTML = `<div class="empty">${i18n[currentLang].empty}</div>`;
+      grid.innerHTML = `<div class="empty">${isOrder ? i18n[currentLang].emptyOrders : i18n[currentLang].emptyMasters}</div>`;
       return;
     }
 
-    grid.innerHTML = filtered.map(m => {
-      const catObj = categories.find(c => c.id === m.category);
-      const catName = catObj ? catObj[currentLang] : m.category;
-      const intlPhone = formatPhone(m.phone);
+    grid.innerHTML = filtered.map(item => {
+      const catObj = categories.find(c => c.id === item.category);
+      const catName = catObj ? catObj[currentLang] : item.category;
+      const intlPhone = formatPhone(item.phone);
       const waLink = proto + "wa" + ".me/" + intlPhone;
+      const dateStr = item.createdAt ? new Date(item.createdAt).toLocaleDateString() : "";
 
       let msgBtn = "";
-      if (m.messenger === "viber") msgBtn = `<a class="btn-msg" href="viber://chat?number=%2B${intlPhone}">Viber</a>`;
-      else if (m.messenger === "whatsapp") msgBtn = `<a class="btn-msg wa" href="${waLink}" target="_blank">WhatsApp</a>`;
+      if (item.messenger === "viber") msgBtn = `<a class="btn-msg" href="viber://chat?number=%2B${intlPhone}">Viber</a>`;
+      else if (item.messenger === "whatsapp") msgBtn = `<a class="btn-msg wa" href="${waLink}" target="_blank">WhatsApp</a>`;
 
-      return `<div class="card"><div><div class="badge-row"><span class="badge">${catName}</span><span class="badge loc">${m.location}</span></div><div class="master-name">${m.name}</div><div class="master-desc">${m.description}</div></div><div class="actions"><a class="btn-call" href="tel:+${intlPhone}">${i18n[currentLang].call}</a>${msgBtn}</div></div>`;
+      return `<div class="card"><div><div class="badge-row"><span class="badge ${isOrder ? 'order' : ''}">${catName}</span><span class="badge loc">${item.location}</span></div><div class="master-name">${item.name}</div>${isOrder ? `<div class="date-small">${dateStr}</div>` : ''}<div class="master-desc">${item.description}</div></div><div class="actions"><a class="btn-call" href="tel:+${intlPhone}">${i18n[currentLang].call}</a>${msgBtn}</div></div>`;
     }).join("");
   }
 
-  async function loadMasters() {
+  function renderCurrentList() {
+    if (currentTab === "masters") renderCards(allMasters, false);
+    else renderCards(allOrders, true);
+  }
+
+  async function loadAllData() {
     try {
-      const snap = await getDocs(collection(db, "masters"));
-      allMasters = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      renderMasters();
+      const [mSnap, oSnap] = await Promise.all([getDocs(collection(db, "masters")), getDocs(collection(db, "orders"))]);
+      allMasters = mSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+      allOrders = oSnap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+      renderCurrentList();
     } catch (e) {
-      document.getElementById("mastersGrid").innerHTML = `<div class="empty">Ошибка загрузки: ${e.message}</div>`;
+      document.getElementById("mainGrid").innerHTML = `<div class="empty">Error: ${e.message}</div>`;
     }
   }
-  document.getElementById("langToggle").addEventListener("click", () => {
-    currentLang = currentLang === "ro" ? "ru" : "ro";
-    applyLanguage();
-  });
 
-  document.getElementById("filterCategory").addEventListener("change", renderMasters);
-  document.getElementById("filterLocation").addEventListener("change", renderMasters);
+  document.getElementById("tabMasters").addEventListener("click", () => switchTab("masters"));
+  document.getElementById("tabOrders").addEventListener("click", () => switchTab("orders"));
+  document.getElementById("langToggle").addEventListener("click", () => { currentLang = currentLang === "ro" ? "ru" : "ro"; applyLanguage(); });
+  document.getElementById("filterCategory").addEventListener("change", renderCurrentList);
+  document.getElementById("filterLocation").addEventListener("change", renderCurrentList);
 
   const modal = document.getElementById("modalBackdrop");
   document.getElementById("openFormBtn").addEventListener("click", () => modal.style.display = "block");
   document.getElementById("closeModalBtn").addEventListener("click", () => modal.style.display = "none");
+
+  const orderModal = document.getElementById("orderBackdrop");
+  document.getElementById("openOrderBtn").addEventListener("click", () => orderModal.style.display = "block");
+  document.getElementById("closeOrderBtn").addEventListener("click", () => orderModal.style.display = "none");
 
   document.getElementById("masterForm").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -283,77 +373,67 @@
     btn.disabled = true;
     const expDate = new Date();
     expDate.setDate(expDate.getDate() + 30);
-
     try {
       await addDoc(collection(db, "masters"), {
-        name: document.getElementById("fName").value.trim(),
-        phone: formatPhone(document.getElementById("fPhone").value.trim()),
-        messenger: document.getElementById("fMessenger").value,
-        category: document.getElementById("fCategory").value,
-        location: document.getElementById("fLocation").value,
-        description: document.getElementById("fDesc").value.trim(),
-        active: true,
-        createdAt: new Date().toISOString(),
-        expiresAt: expDate.toISOString()
+        name: document.getElementById("fName").value.trim(), phone: formatPhone(document.getElementById("fPhone").value.trim()),
+        messenger: document.getElementById("fMessenger").value, category: document.getElementById("fCategory").value,
+        location: document.getElementById("fLocation").value, description: document.getElementById("fDesc").value.trim(),
+        active: true, createdAt: new Date().toISOString(), expiresAt: expDate.toISOString()
       });
       alert(i18n[currentLang].successAlert);
       document.getElementById("masterForm").reset();
       modal.style.display = "none";
-      await loadMasters();
-    } catch (err) {
-      alert("Error: " + err.message);
-    } finally {
-      btn.disabled = false;
-    }
+      await loadAllData();
+    } catch (err) { alert("Error: " + err.message); } finally { btn.disabled = false; }
+  });
+
+  document.getElementById("orderForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById("submitOrderBtn");
+    btn.disabled = true;
+    try {
+      await addDoc(collection(db, "orders"), {
+        name: document.getElementById("oName").value.trim(), phone: formatPhone(document.getElementById("oPhone").value.trim()),
+        messenger: document.getElementById("oMessenger").value, category: document.getElementById("oCategory").value,
+        location: document.getElementById("oLocation").value, description: document.getElementById("oDesc").value.trim(),
+        createdAt: new Date().toISOString()
+      });
+      alert(i18n[currentLang].orderSuccess);
+      document.getElementById("orderForm").reset();
+      orderModal.style.display = "none";
+      await loadAllData();
+    } catch (err) { alert("Error: " + err.message); } finally { btn.disabled = false; }
   });
 
   const renewModal = document.getElementById("renewBackdrop");
-  document.getElementById("openRenewBtn").addEventListener("click", () => {
-    document.getElementById("renewResult").innerHTML = "";
-    renewModal.style.display = "block";
-  });
+  document.getElementById("openRenewBtn").addEventListener("click", () => { document.getElementById("renewResult").innerHTML = ""; renewModal.style.display = "block"; });
   document.getElementById("closeRenewBtn").addEventListener("click", () => renewModal.style.display = "none");
 
   document.getElementById("findProfileBtn").addEventListener("click", () => {
     const rawInput = document.getElementById("searchPhoneInput").value.trim();
     const resBox = document.getElementById("renewResult");
     if (!rawInput) return;
-
-    const cleanPhone = formatPhone(rawInput);
-    const found = allMasters.find(m => formatPhone(m.phone) === cleanPhone);
-
-    if (!found) {
-      resBox.innerHTML = `<div class="found-card" style="color:#b91c1c;">${i18n[currentLang].notFound}</div>`;
-      return;
-    }
+    const found = allMasters.find(m => formatPhone(m.phone) === formatPhone(rawInput));
+    if (!found) { resBox.innerHTML = `<div class="found-card" style="color:#b91c1c;">${i18n[currentLang].notFound}</div>`; return; }
 
     const now = new Date();
     const exp = found.expiresAt ? new Date(found.expiresAt) : now;
-    const isExpired = exp < now;
-    const statusText = isExpired
-      ? `<span style="color:#b91c1c;font-weight:700;">${i18n[currentLang].expired}</span>`
-      : `<span style="color:#047857;font-weight:700;">${i18n[currentLang].activeUntil} ${exp.toLocaleDateString()}</span>`;
+    const statusText = exp < now ? `<span style="color:#b91c1c;font-weight:700;">${i18n[currentLang].expired}</span>` : `<span style="color:#047857;font-weight:700;">${i18n[currentLang].activeUntil} ${exp.toLocaleDateString()}</span>`;
 
     resBox.innerHTML = `<div class="found-card"><div style="font-weight:700; font-size:16px;">${found.name} (${found.location})</div><div style="font-size:13px; margin: 6px 0 12px;">${statusText}</div><div class="mia-card" style="margin: 10px 0;"><div class="mia-title">${i18n[currentLang].miaHeader}</div><div class="price-line"><span>${i18n[currentLang].miaPriceLabel}</span><span class="old-price">250 MDL</span><span class="new-price">170 MDL</span></div><div class="mia-row"><span>+37360880713</span><button type="button" class="copy-btn" onclick="copyMiaPhone(this)">${i18n[currentLang].copyBtn}</button></div><div class="mia-note">${i18n[currentLang].miaHint}</div></div><button type="button" class="submit-btn" id="confirmExtendBtn">${i18n[currentLang].extendNow}</button></div>`;
 
     document.getElementById("confirmExtendBtn").addEventListener("click", async () => {
-      const baseDate = exp > now ? exp : now;
-      const newExp = new Date(baseDate);
+      const newExp = new Date(exp > now ? exp : now);
       newExp.setDate(newExp.getDate() + 30);
-
-      await updateDoc(doc(db, "masters", found.id), {
-        expiresAt: newExp.toISOString(),
-        active: true
-      });
-
+      await updateDoc(doc(db, "masters", found.id), { expiresAt: newExp.toISOString(), active: true });
       alert(i18n[currentLang].extendedOk + newExp.toLocaleDateString() + ")");
       renewModal.style.display = "none";
-      await loadMasters();
+      await loadAllData();
     });
   });
 
   applyLanguage();
-  loadMasters();
+  loadAllData();
 </script>
 </body>
 </html>
