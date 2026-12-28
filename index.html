@@ -230,6 +230,8 @@
     <button class="close-modal" id="closeAdminBtn">&times;</button>
     <h2 style="margin-bottom: 12px;">🔒 Panou Admin — Coduri MIA</h2>
     <div id="adminLoginBox">
+      <input type="email" id="adminEmailInput" placeholder="Email Admin" style="margin-bottom:8px;">
+
       <input type="password" id="adminPassInput" placeholder="Parola Admin" style="margin-bottom:10px;">
       <button type="button" class="submit-btn" id="adminLoginBtn">Intră în Admin</button>
     </div>
@@ -259,6 +261,7 @@
   const proto = "https" + "://";
   const { initializeApp } = await import(proto + host + "firebase-app.js");
   const { getFirestore, collection, addDoc, getDocs, doc, updateDoc, query, where } = await import(proto + host + "firebase-firestore.js");
+const { getAuth, signInWithEmailAndPassword } = await import(proto + host + "firebase-auth.js");
 
   const firebaseConfig = {
     apiKey: "AIzaSyByRjxDysWvBgUBfHUwIdRy6rSo2c6sIhU",
@@ -270,9 +273,10 @@
     measurementId: "G-BLT0GLZTC9"
   };
 
-  const ADMIN_PASS = "anenii2026";
+  
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
+const auth = getAuth(app);
 
   let currentLang = "ro";
   let currentTab = "masters";
@@ -604,13 +608,25 @@
     `).join("");
   }
 
-  document.getElementById("adminLoginBtn").addEventListener("click", async () => {
-    if (document.getElementById("adminPassInput").value === ADMIN_PASS) {
+    document.getElementById("adminLoginBtn").addEventListener("click", async () => {
+    const email = document.getElementById("adminEmailInput").value.trim();
+    const pass = document.getElementById("adminPassInput").value;
+    
+    if (!email || !pass) {
+      alert("Introdu emailul și parola!");
+      return;
+    }
+
+    try {
+      await signInWithEmailAndPassword(auth, email, pass);
       document.getElementById("adminLoginBox").style.display = "none";
       document.getElementById("adminPanelBox").style.display = "block";
       await loadVouchers();
-    } else { alert("Parolă greșită!"); }
+    } catch (error) {
+      alert("Email sau parolă greșită!");
+    }
   });
+
 
   document.getElementById("genCodesBtn").addEventListener("click", async () => {
     for (let i = 0; i < 10; i++) {
