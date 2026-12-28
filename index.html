@@ -4,7 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Meșteri Moldova  — Meșteri și Comenzi</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1d4ed8">
   <style>
+
+  <style>      
+
     :root { --primary: #1d4ed8; --primary-dark: #1e3a8a; --accent: #059669; --bg: #eef2f6; --card: #ffffff; --text: #111827; --muted: #4b5563; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -103,6 +108,8 @@
     <div class="controls">
       <button class="lang-btn" id="langToggle">RU</button>
       <button class="renew-btn" id="openRenewBtn" data-i18n="renewBtn">↻ Abonament (30 zile)</button>
+            <button class="lang-btn" id="installAppBtn" style="background:#10b981; color:#fff; border:none;">📲 Descarcă</button>
+
     </div>
   </div>
 </header>
@@ -616,5 +623,25 @@
   applyLanguage();
   loadAllData();
 </script>
+ <script>
+  let deferredPrompt;
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js");
+  }
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+  document.getElementById("installAppBtn").addEventListener("click", async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+    } else {
+      alert("Apăsați meniul Chrome (⋮) și alegeți «Установить приложение» (Instalează aplicația).");
+    }
+  });
+</script>
+ 
 </body>
 </html>
