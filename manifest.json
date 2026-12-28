@@ -1,16 +1,16 @@
 {
   "name": "Meșteri Moldova",
   "short_name": "Meșteri MD",
-  "description": "Catalog meșteri și comenzi clienți în toată Moldova și Transnistria",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#1e3a8a",
   "theme_color": "#1d4ed8",
   "icons": [
     {
-      "src": "file_00000000b2949210acf3c270a2cab74d.png",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='100' fill='%231d4ed8'/%3E%3Ctext x='50%25' y='54%25' font-size='270' text-anchor='middle' dominant-baseline='middle'%3E%F0%9F%9B%A0%EF%B8%8F%3C/text%3E%3C/svg%3E",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
   ]
 }
