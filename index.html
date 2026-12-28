@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Meșteri Anenii Noi — Meșteri și Comenzi</title>
+  <title>Meșteri Moldova  — Meșteri și Comenzi</title>
   <style>
     :root { --primary: #1d4ed8; --primary-dark: #1e3a8a; --accent: #059669; --bg: #eef2f6; --card: #ffffff; --text: #111827; --muted: #4b5563; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -98,7 +98,7 @@
 <body>
 <header>
   <div class="nav-wrap">
-    <div class="logo">🛠️ Meșteri Anenii Noi</div>
+    <div class="logo">🛠️ Meșteri Moldova</div>
     <div class="controls">
       <button class="lang-btn" id="langToggle">RU</button>
       <button class="renew-btn" id="openRenewBtn" data-i18n="renewBtn">↻ Abonament (30 zile)</button>
@@ -108,7 +108,7 @@
 
 <section class="hero">
   <div class="hero-inner">
-    <h1 data-i18n="heroTitle">Găsește un meșter de încredere în raionul Anenii Noi</h1>
+    <h1 data-i18n="heroTitle">Găsește un meșter de încredere în Moldova</h1>
     <p data-i18n="heroSub">Platformă comună pentru locuitorii raionului și specialiști: plasează o comandă gratuit sau înregistrează-ți serviciile.</p>
     <div class="hero-actions">
       <button class="hero-card-btn client" id="openOrderBtn">
@@ -270,21 +270,21 @@
   let currentTab = "masters";
   let unlockedOrders = false;
 
-  const i18n = {
+   const i18n = {
     ro: {
-      heroTitle: "Găsește un meșter de încredere în raionul Anenii Noi",
-      heroSub: "Platformă comună pentru locuitorii raionului și specialiști: plasează o comandă gratuit sau înregistrează-ți serviciile.",
+      heroTitle: "Găsește un meșter de încredere în toată Moldova",
+      heroSub: "Platformă comună pentru toată Republica Moldova (inclusiv Transnistria): plasează o comandă gratuit sau înregistrează-ți serviciile.",
       heroClientTitle: "📋 Pentru clienți: Plasează comandă", heroClientSub: "Gratuit • Meșterii te vor contacta direct",
-      heroMasterTitle: "👷 Pentru meșteri: Adaugă profil", heroMasterSub: "Primește clienți din tot raionul (30 zile)",
+      heroMasterTitle: "👷 Pentru meșteri: Adaugă profil", heroMasterSub: "Primește clienți din toată Moldova (30 zile)",
       tabMasters: "👷 Catalog Meșteri", tabOrders: "📋 Comenzi Clienți",
       renewBtn: "↻ Abonament (30 zile)", loading: "Se încarcă...",
-      emptyMasters: "Ești meșter în raionul Anenii Noi? Fii primul în această categorie! Activează-ți abonamentul la preț special de 170 MDL (în loc de 250 MDL) și primește clienți timp de 30 de zile.",
+      emptyMasters: "Ești meșter în Moldova? Fii primul în această categorie și localitate! Activează-ți abonamentul la preț special de 170 MDL (în loc de 250 MDL) pentru 30 de zile.",
       emptyOrders: "Nu sunt comenzi active momentan.",
-      allCats: "Toate categoriile", allLocs: "Toate localitățile", call: "Sună",
+      allCats: "Toate categoriile", allLocs: "Toate orașele / raioanele", call: "Sună",
       unlockBtn: "🔒 Vezi contactul clientului (Doar meșteri cu abonament)",
       formTitle: "Adaugă profil de meșter", lblName: "Numele meșterului *",
       lblPhone: "Număr de telefon *", lblMessenger: "Viber sau WhatsApp", optNone: "Doar apel telefonic",
-      lblCategory: "Categoria serviciilor *", lblLocation: "Localitatea din raion *", lblDesc: "Descrierea lucrărilor *",
+      lblCategory: "Categoria serviciilor *", lblLocation: "Orașul / Raionul *", lblDesc: "Descrierea lucrărilor *",
       miaHeader: "💳 Pasul 1: Achită prin MIA (30 zile)", miaPriceLabel: "Preț promoțional:",
       miaPayBtn: "📲 Plătește 170 MDL prin MIA (Copiază +37360880713)",
       miaHint: "După transferul de 170 MDL prin MIA, trimite dovada pe Viber/WhatsApp pentru a primi Codul de Activare:",
@@ -299,19 +299,19 @@
       expired: "Termen expirat", extendNow: "Prelungește cu 30 zile", extendedOk: "Abonamentul a fost prelungit până la "
     },
     ru: {
-      heroTitle: "Найдите проверенного мастера в районе Новые Анены",
-      heroSub: "Единая платформа для жителей района и специалистов: разместите заказ бесплатно или добавьте свою анкету.",
+      heroTitle: "Найдите проверенного мастера по всей Молдове",
+      heroSub: "Единая платформа для всей Молдовы и Приднестровья: разместите заказ бесплатно или добавьте свою анкету.",
       heroClientTitle: "📋 Для клиентов: Оставить заказ", heroClientSub: "Бесплатно • Мастера свяжутся с вами сами",
-      heroMasterTitle: "👷 Для мастеров: Добавить анкету", heroMasterSub: "Получайте заказы по всему району (30 дней)",
+      heroMasterTitle: "👷 Для мастеров: Добавить анкету", heroMasterSub: "Получайте заказы по всей стране (30 дней)",
       tabMasters: "👷 Каталог мастеров", tabOrders: "📋 Заказы клиентов",
       renewBtn: "↻ Подписка (30 дней)", loading: "Загрузка...",
-      emptyMasters: "Вы мастер в районе Новые Анены? Станьте первым в этой категории! Оформите подписку по специальной цене 170 MDL (вместо 250 MDL) и получайте заказы клиентов 30 дней.",
+      emptyMasters: "Вы мастер в Молдове или Приднестровье? Станьте первым в этой категории! Оформите подписку по специальной цене 170 MDL (вместо 250 MDL) на 30 дней.",
       emptyOrders: "Активных заказов пока нет.",
-      allCats: "Все категории услуг", allLocs: "Все населённые пункты", call: "Позвонить",
+      allCats: "Все категории услуг", allLocs: "Все города и районы", call: "Позвонить",
       unlockBtn: "🔒 Показать контакты клиента (Только по подписке)",
       formTitle: "Анкета мастера", lblName: "Имя мастера *",
       lblPhone: "Номер телефона *", lblMessenger: "Viber или WhatsApp", optNone: "Только звонки",
-      lblCategory: "Категория услуг *", lblLocation: "Населённый пункт района *", lblDesc: "Описание работ *",
+      lblCategory: "Категория услуг *", lblLocation: "Город / Район *", lblDesc: "Описание работ *",
       miaHeader: "💳 Шаг 1: Оплата через MIA (30 дней)", miaPriceLabel: "Цена со скидкой:",
       miaPayBtn: "📲 Оплатить 170 MDL через MIA (Копировать +37360880713)",
       miaHint: "После перевода 170 MDL через MIA отправьте чек в Viber/WhatsApp, чтобы получить Код активации:",
@@ -326,6 +326,7 @@
       expired: "Срок истёк", extendNow: "Продлить на 30 дней", extendedOk: "Подписка продлена до "
     }
   };
+ 
 
   const categories = [
     { id: "santehnica", ro: "Instalator / Sanitar", ru: "Сантехник" },
@@ -338,12 +339,20 @@
     { id: "altele", ro: "Alte servicii", ru: "Другие услуги" }
   ];
 
-  const locations = [
-    "Anenii Noi", "Bulboaca", "Mereni", "Varnița", "Gura Bîcului", "Șerpeni",
-    "Speia", "Telița", "Puhăceni", "Delacău", "Roșcani", "Calfa", "Chetrosu",
-    "Țînțăreni", "Geamăna", "Cobusca Nouă", "Cobusca Veche", "Floreni",
-    "Maximovca", "Hîrbovăț", "Botnărești", "Chirca", "Ciobanovca", "Ochiul Roș", "Zolotievca"
+    const locations = [
+    "Chișinău", "Bălți", "Tiraspol", "Bender (Tighina)", "Anenii Noi",
+    "Basarabeasca", "Briceni", "Cahul", "Camenca", "Cantemir",
+    "Călărași", "Căușeni", "Ceadîr-Lunga", "Cimișlia", "Comrat",
+    "Criuleni", "Dnestrovsc", "Dondușeni", "Drochia", "Dubăsari",
+    "Edineț", "Fălești", "Florești", "Glodeni", "Grigoriopol",
+    "Hîncești", "Ialoveni", "Leova", "Nisporeni", "Ocnița",
+    "Orhei", "Rezina", "Rîbnița", "Rîșcani", "Sîngerei",
+    "Slobozia", "Soroca", "Strășeni", "Șoldănești", "Ștefan Vodă",
+    "Taraclia", "Telenești", "Ungheni", "Vulcănești"
   ];
+
+
+
 
   let allMasters = [];
   let allOrders = [];
