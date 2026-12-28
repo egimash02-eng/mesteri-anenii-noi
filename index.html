@@ -22,7 +22,6 @@
     .lang-btn { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; padding: 6px 12px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13px; }
     .renew-btn { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; padding: 7px 11px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 13px; }
 
-    /* Banner Hero vizibil pentru clienți și meșteri */
     .hero {
       background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #0d9488 100%);
       color: #ffffff;
@@ -31,29 +30,25 @@
       box-shadow: 0 4px 16px rgba(30, 58, 138, 0.18);
     }
     .hero-inner { max-width: 820px; margin: 0 auto; }
-    .hero h1 { font-size: 26px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.3px; }
+    .hero h1 { font-size: 25px; font-weight: 800; margin-bottom: 8px; }
     .hero p { font-size: 15px; color: #e0f2fe; margin-bottom: 20px; max-width: 640px; margin-left: auto; margin-right: auto; }
     .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 640px; margin: 0 auto; }
-    @media (max-width: 600px) { .hero-actions { grid-template-columns: 1fr; } .hero h1 { font-size: 22px; } }
+    @media (max-width: 600px) { .hero-actions { grid-template-columns: 1fr; } .hero h1 { font-size: 21px; } }
     
     .hero-card-btn {
       border: none; border-radius: 12px; padding: 14px 16px; cursor: pointer; text-align: left;
-      display: flex; flex-direction: column; gap: 4px; transition: transform 0.15s, box-shadow 0.15s;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      display: flex; flex-direction: column; gap: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
     }
-    .hero-card-btn:active { transform: scale(0.98); }
     .hero-card-btn.client { background: #ffffff; color: #065f46; border-left: 5px solid #10b981; }
     .hero-card-btn.master { background: #ffffff; color: #1e3a8a; border-left: 5px solid #2563eb; }
     .hero-btn-title { font-size: 16px; font-weight: 800; }
     .hero-btn-sub { font-size: 12px; color: #4b5563; font-weight: 500; }
 
     .container { max-width: 980px; margin: -18px auto 30px; padding: 0 16px; position: relative; z-index: 5; }
-
-    /* Taburi mari vizibile */
     .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; background: #ffffff; padding: 6px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
-    .tab-btn { padding: 11px; border: none; border-radius: 9px; font-size: 15px; font-weight: 700; cursor: pointer; background: transparent; color: #4b5563; transition: 0.2s; }
-    .tab-btn.active { background: var(--primary); color: #ffffff; box-shadow: 0 2px 6px rgba(29, 78, 216, 0.3); }
-    .tab-btn.active.orders-tab { background: var(--accent); box-shadow: 0 2px 6px rgba(5, 150, 105, 0.3); }
+    .tab-btn { padding: 11px; border: none; border-radius: 9px; font-size: 15px; font-weight: 700; cursor: pointer; background: transparent; color: #4b5563; }
+    .tab-btn.active { background: var(--primary); color: #ffffff; }
+    .tab-btn.active.orders-tab { background: var(--accent); }
 
     .filters { background: var(--card); padding: 14px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; border: 1px solid #e2e8f0; }
     @media (max-width: 600px) { .filters { grid-template-columns: 1fr; } }
@@ -72,23 +67,32 @@
     .btn-call { flex: 1; text-align: center; background: #10b981; color: #fff; text-decoration: none; padding: 10px; border-radius: 8px; font-weight: 700; font-size: 14px; }
     .btn-msg { flex: 1; text-align: center; background: #7c3aed; color: #fff; text-decoration: none; padding: 10px; border-radius: 8px; font-weight: 700; font-size: 14px; }
     .btn-msg.wa { background: #25d366; }
+    .btn-unlock { width: 100%; background: #f59e0b; color: #fff; border: none; padding: 10px; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; }
 
     .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); z-index: 50; overflow-y: auto; padding: 20px 12px; }
     .modal { background: var(--card); max-width: 480px; margin: 20px auto; border-radius: 16px; padding: 22px; position: relative; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
     .close-modal { position: absolute; right: 16px; top: 14px; font-size: 26px; background: none; border: none; cursor: pointer; color: var(--muted); }
     .form-group { margin-bottom: 12px; }
     .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; color: #334155; }
+    
     .mia-card { background: #f0fdf4; border: 1.5px solid #86efac; padding: 14px; border-radius: 10px; margin: 14px 0; color: #14532d; }
     .mia-title { font-weight: 800; font-size: 15px; margin-bottom: 6px; }
-    .price-line { font-size: 15px; margin: 4px 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .price-line { font-size: 15px; margin: 4px 0 8px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .old-price { text-decoration: line-through; color: #dc2626; font-weight: 600; font-size: 14px; }
     .new-price { background: #16a34a; color: #fff; padding: 2px 8px; border-radius: 6px; font-weight: 800; font-size: 15px; }
-    .mia-row { display: flex; justify-content: space-between; align-items: center; background: #ffffff; padding: 8px 12px; border-radius: 8px; border: 1px solid #bbf7d0; margin: 8px 0; font-size: 15px; font-weight: 700; }
-    .copy-btn { background: #16a34a; color: #fff; border: none; padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .mia-note { font-size: 12px; color: #166534; }
+    .mia-pay-btn { width: 100%; background: #16a34a; color: #fff; border: none; padding: 12px; border-radius: 8px; font-size: 14px; font-weight: 800; cursor: pointer; margin: 6px 0; box-shadow: 0 2px 6px rgba(22, 163, 74, 0.3); }
+    .proof-links { display: flex; gap: 6px; margin-top: 8px; }
+    .proof-links a { flex: 1; text-align: center; padding: 8px; border-radius: 6px; font-size: 12px; font-weight: 700; text-decoration: none; color: #fff; background: #7c3aed; }
+    .proof-links a.wa { background: #25d366; }
+    .mia-note { font-size: 12px; color: #166534; margin-top: 6px; }
+    .code-input { border: 2px solid #2563eb !important; background: #eff6ff !important; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+
     .submit-btn { width: 100%; background: var(--primary); color: #fff; border: none; padding: 12px; border-radius: 9px; font-size: 16px; font-weight: 700; cursor: pointer; }
-    .empty { text-align: center; padding: 45px 20px; color: var(--muted); grid-column: 1 / -1; background: rgba(255,255,255,0.8); border-radius: 12px; font-weight: 500; }
+    .empty { text-align: center; padding: 35px 20px; color: var(--muted); grid-column: 1 / -1; background: rgba(255,255,255,0.9); border-radius: 12px; }
     .found-card { background: #f8fafc; border: 1px solid #cbd5e1; padding: 14px; border-radius: 10px; margin-top: 12px; }
+    footer { text-align: center; padding: 20px; font-size: 12px; color: #64748b; }
+    .admin-link { background: none; border: 1px solid #cbd5e1; padding: 4px 10px; border-radius: 6px; color: #64748b; cursor: pointer; font-size: 12px; }
+    .voucher-item { display: flex; justify-content: space-between; align-items: center; padding: 8px; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
   </style>
 </head>
 <body>
@@ -106,7 +110,6 @@
   <div class="hero-inner">
     <h1 data-i18n="heroTitle">Găsește un meșter de încredere în raionul Anenii Noi</h1>
     <p data-i18n="heroSub">Platformă comună pentru locuitorii raionului și specialiști: plasează o comandă gratuit sau înregistrează-ți serviciile.</p>
-    
     <div class="hero-actions">
       <button class="hero-card-btn client" id="openOrderBtn">
         <span class="hero-btn-title" data-i18n="heroClientTitle">📋 Pentru clienți: Plasează comandă</span>
@@ -125,18 +128,20 @@
     <button class="tab-btn active" id="tabMasters" data-i18n="tabMasters">👷 Catalog Meșteri</button>
     <button class="tab-btn" id="tabOrders" data-i18n="tabOrders">📋 Comenzi Clienți</button>
   </div>
-
   <div class="filters">
     <select id="filterCategory"></select>
     <select id="filterLocation"></select>
   </div>
-
   <div class="grid" id="mainGrid">
     <div class="empty" data-i18n="loading">Se încarcă...</div>
   </div>
 </div>
 
-<!-- Fereastra 1: Înregistrare meșter -->
+<footer>
+  <button class="admin-link" id="openAdminBtn">🔒 Admin</button>
+</footer>
+
+<!-- Fereastra 1: Înregistrare meșter cu MIA + Cod -->
 <div class="modal-backdrop" id="modalBackdrop">
   <div class="modal">
     <button class="close-modal" id="closeModalBtn">&times;</button>
@@ -155,18 +160,26 @@
       <div class="form-group"><label data-i18n="lblCategory">Categoria serviciilor *</label><select id="fCategory" required></select></div>
       <div class="form-group"><label data-i18n="lblLocation">Localitatea din raion *</label><select id="fLocation" required></select></div>
       <div class="form-group"><label data-i18n="lblDesc">Descrierea lucrărilor *</label><textarea id="fDesc" rows="3" required></textarea></div>
+
       <div class="mia-card">
-        <div class="mia-title" data-i18n="miaHeader">💳 Achitare abonament prin MIA (30 zile)</div>
-        <div class="price-line"><span data-i18n="miaPriceLabel">Preț cu reducere:</span><span class="old-price">250 MDL</span><span class="new-price">170 MDL</span></div>
-        <div class="mia-row"><span>+37360880713</span><button type="button" class="copy-btn" onclick="copyMiaPhone(this)" data-i18n="copyBtn">Copiază numărul</button></div>
-        <div class="mia-note" data-i18n="miaHint">Transferați 170 MDL prin MIA la numărul +37360880713 (indicați numărul dvs. în comentariu), apoi apăsați butonul de mai jos.</div>
+        <div class="mia-title" data-i18n="miaHeader">💳 Pasul 1: Achită prin MIA (30 zile)</div>
+        <div class="price-line"><span data-i18n="miaPriceLabel">Preț promoțional:</span><span class="old-price">250 MDL</span><span class="new-price">170 MDL</span></div>
+        <button type="button" class="mia-pay-btn" onclick="openMiaPayment(this)" data-i18n="miaPayBtn">📲 Plătește 170 MDL prin MIA (Copiază +37360880713)</button>
+        <div class="mia-note" data-i18n="miaHint">După transferul de 170 MDL prin MIA, trimite dovada pe Viber/WhatsApp pentru a primi Codul de Activare:</div>
+        <div class="proof-links" id="proofLinksBox"></div>
       </div>
-      <button type="submit" class="submit-btn" id="submitBtn" data-i18n="submitBtn">Am achitat 170 MDL (MIA) — Publică</button>
+
+      <div class="form-group">
+        <label data-i18n="lblCode">🔑 Pasul 2: Introdu Codul de Activare *</label>
+        <input type="text" id="fCode" class="code-input" placeholder="ANENI-XXXX" required>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn" data-i18n="submitBtn">Activează profilul (30 zile)</button>
     </form>
   </div>
 </div>
 
-<!-- Fereastra 2: Comandă nouă de la client -->
+<!-- Fereastra 2: Comandă client (gratuit) -->
 <div class="modal-backdrop" id="orderBackdrop">
   <div class="modal">
     <button class="close-modal" id="closeOrderBtn">&times;</button>
@@ -184,19 +197,18 @@
       </div>
       <div class="form-group"><label data-i18n="lblCategory">De ce meșter aveți nevoie? *</label><select id="oCategory" required></select></div>
       <div class="form-group"><label data-i18n="lblLocation">Localitatea din raion *</label><select id="oLocation" required></select></div>
-      <div class="form-group"><label data-i18n="lblOrderDesc">Ce trebuie de făcut? (Descriere) *</label><textarea id="oDesc" rows="3" required></textarea></div>
+      <div class="form-group"><label data-i18n="lblOrderDesc">Ce trebuie de făcut? *</label><textarea id="oDesc" rows="3" required></textarea></div>
       <button type="submit" class="submit-btn" style="background:#059669;" id="submitOrderBtn" data-i18n="submitOrderBtn">Publică comanda gratuit</button>
     </form>
   </div>
 </div>
 
-<!-- Fereastra 3: Prelungire abonament -->
+<!-- Fereastra 3: Prelungire abonament cu MIA + Cod -->
 <div class="modal-backdrop" id="renewBackdrop">
   <div class="modal">
     <button class="close-modal" id="closeRenewBtn">&times;</button>
     <h2 style="margin-bottom: 10px;" data-i18n="renewTitle">Prelungire abonament (30 zile)</h2>
-    <p style="font-size: 14px; color: var(--muted); margin-bottom: 12px;" data-i18n="renewHint">Introduceți numărul de telefon indicat la înregistrare pentru a prelungi abonamentul cu 30 de zile:</p>
-    <div style="display: flex; gap: 8px;">
+    <div style="display: flex; gap: 8px; margin-bottom: 10px;">
       <input type="tel" id="searchPhoneInput" placeholder="069123456">
       <button type="button" class="submit-btn" style="width:auto; padding:0 16px;" id="findProfileBtn" data-i18n="findBtn">Caută</button>
     </div>
@@ -204,19 +216,41 @@
   </div>
 </div>
 
+<!-- Fereastra 4: Panou Admin -->
+<div class="modal-backdrop" id="adminBackdrop">
+  <div class="modal">
+    <button class="close-modal" id="closeAdminBtn">&times;</button>
+    <h2 style="margin-bottom: 12px;">🔒 Panou Admin — Coduri MIA</h2>
+    <div id="adminLoginBox">
+      <input type="password" id="adminPassInput" placeholder="Parola Admin" style="margin-bottom:10px;">
+      <button type="button" class="submit-btn" id="adminLoginBtn">Intră în Admin</button>
+    </div>
+    <div id="adminPanelBox" style="display:none;">
+      <button type="button" class="submit-btn" style="background:#059669; margin-bottom:14px;" id="genCodesBtn">+ Generează 10 coduri noi (30 zile)</button>
+      <div id="codesList" style="max-height:320px; overflow-y:auto;"></div>
+    </div>
+  </div>
+</div>
 <script>
-  window.copyMiaPhone = function(btn) {
+  const miaHost = "mia-qr.bnm" + ".md/1/m/BNM/AGR2c07b290a0c44e2bacb28b22782875cf";
+  const miaProto = "https" + "://";
+
+  window.openMiaPayment = function(btn) {
     navigator.clipboard.writeText("+37360880713");
     const oldText = btn.textContent;
-    btn.textContent = "✓ OK";
-    setTimeout(() => btn.textContent = oldText, 1500);
+    btn.textContent = "✓ +37360880713 copiat! Se deschide banca...";
+    setTimeout(() => {
+      btn.textContent = oldText;
+      window.location.href = miaProto + miaHost;
+    }, 500);
   };
 </script>
+
 <script type="module">
   const host = "www.gstatic" + ".com/firebasejs/11.1.0/";
   const proto = "https" + "://";
   const { initializeApp } = await import(proto + host + "firebase-app.js");
-  const { getFirestore, collection, addDoc, getDocs, doc, updateDoc } = await import(proto + host + "firebase-firestore.js");
+  const { getFirestore, collection, addDoc, getDocs, doc, updateDoc, query, where } = await import(proto + host + "firebase-firestore.js");
 
   const firebaseConfig = {
     apiKey: "AIzaSyByRjxDysWvBgUBfHUwIdRy6rSo2c6sIhU",
@@ -228,60 +262,68 @@
     measurementId: "G-BLT0GLZTC9"
   };
 
+  const ADMIN_PASS = "anenii2026";
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
 
   let currentLang = "ro";
   let currentTab = "masters";
+  let unlockedOrders = false;
 
   const i18n = {
     ro: {
       heroTitle: "Găsește un meșter de încredere în raionul Anenii Noi",
       heroSub: "Platformă comună pentru locuitorii raionului și specialiști: plasează o comandă gratuit sau înregistrează-ți serviciile.",
-      heroClientTitle: "📋 Pentru clienți: Plasează comandă",
-      heroClientSub: "Gratuit • Meșterii te vor contacta direct",
-      heroMasterTitle: "👷 Pentru meșteri: Adaugă profil",
-      heroMasterSub: "Primește clienți din tot raionul (30 zile)",
+      heroClientTitle: "📋 Pentru clienți: Plasează comandă", heroClientSub: "Gratuit • Meșterii te vor contacta direct",
+      heroMasterTitle: "👷 Pentru meșteri: Adaugă profil", heroMasterSub: "Primește clienți din tot raionul (30 zile)",
       tabMasters: "👷 Catalog Meșteri", tabOrders: "📋 Comenzi Clienți",
       renewBtn: "↻ Abonament (30 zile)", loading: "Se încarcă...",
-      emptyMasters: "Ești meșter în raionul Anenii Noi? Fii primul în această categorie! Activează-ți abonamentul la preț special de 170 MDL (în loc de 250 MDL) și primește clienți timp de 30 de zile.", emptyOrders: "Nu sunt comenzi active momentan.",
+      emptyMasters: "Ești meșter în raionul Anenii Noi? Fii primul în această categorie! Activează-ți abonamentul la preț special de 170 MDL (în loc de 250 MDL) și primește clienți timp de 30 de zile.",
+      emptyOrders: "Nu sunt comenzi active momentan.",
       allCats: "Toate categoriile", allLocs: "Toate localitățile", call: "Sună",
+      unlockBtn: "🔒 Vezi contactul clientului (Doar meșteri cu abonament)",
       formTitle: "Adaugă profil de meșter", lblName: "Numele meșterului *",
       lblPhone: "Număr de telefon *", lblMessenger: "Viber sau WhatsApp", optNone: "Doar apel telefonic",
       lblCategory: "Categoria serviciilor *", lblLocation: "Localitatea din raion *", lblDesc: "Descrierea lucrărilor *",
-      miaHeader: "💳 Achitare abonament prin MIA (30 zile)", miaPriceLabel: "Preț cu reducere:", copyBtn: "Copiază numărul",
-      miaHint: "Transferați 170 MDL prin MIA la numărul +37360880713 (indicați numărul dvs. în comentariu), apoi apăsați butonul de mai jos.",
-      submitBtn: "Am achitat 170 MDL (MIA) — Publică", successAlert: "Profilul a fost publicat pentru 30 de zile!",
+      miaHeader: "💳 Pasul 1: Achită prin MIA (30 zile)", miaPriceLabel: "Preț promoțional:",
+      miaPayBtn: "📲 Plătește 170 MDL prin MIA (Copiază +37360880713)",
+      miaHint: "După transferul de 170 MDL prin MIA, trimite dovada pe Viber/WhatsApp pentru a primi Codul de Activare:",
+      lblCode: "🔑 Pasul 2: Introdu Codul de Activare *",
+      submitBtn: "Activează profilul (30 zile)",
+      invalidCode: "Cod invalid sau deja folosit! Achită 170 MDL prin MIA și cere un cod valid.",
+      successAlert: "Profilul a fost activat pentru 30 de zile!",
       orderFormTitle: "Plasează o comandă (Gratuit)", lblClientName: "Numele dvs. *", lblOrderDesc: "Ce trebuie de făcut? *",
       submitOrderBtn: "Publică comanda gratuit", orderSuccess: "Comanda dvs. a fost publicată!",
-      renewTitle: "Prelungire abonament (+30 zile)", renewHint: "Introduceți numărul de telefon pentru a prelungi cu 30 de zile:",
-      findBtn: "Caută", notFound: "Profilul cu acest număr nu a fost găsit.", activeUntil: "Activ până la:",
-      expired: "Termen expirat", extendNow: "Am achitat 170 MDL (MIA) — Prelungește cu 30 zile",
-      extendedOk: "Abonamentul a fost prelungit până la "
+      renewTitle: "Prelungire abonament (+30 zile)", findBtn: "Caută",
+      notFound: "Profilul cu acest număr nu a fost găsit.", activeUntil: "Activ până la:",
+      expired: "Termen expirat", extendNow: "Prelungește cu 30 zile", extendedOk: "Abonamentul a fost prelungit până la "
     },
     ru: {
       heroTitle: "Найдите проверенного мастера в районе Новые Анены",
       heroSub: "Единая платформа для жителей района и специалистов: разместите заказ бесплатно или добавьте свою анкету.",
-      heroClientTitle: "📋 Для клиентов: Оставить заказ",
-      heroClientSub: "Бесплатно • Мастера свяжутся с вами сами",
-      heroMasterTitle: "👷 Для мастеров: Добавить анкету",
-      heroMasterSub: "Получайте заказы по всему району (30 дней)",
+      heroClientTitle: "📋 Для клиентов: Оставить заказ", heroClientSub: "Бесплатно • Мастера свяжутся с вами сами",
+      heroMasterTitle: "👷 Для мастеров: Добавить анкету", heroMasterSub: "Получайте заказы по всему району (30 дней)",
       tabMasters: "👷 Каталог мастеров", tabOrders: "📋 Заказы клиентов",
       renewBtn: "↻ Подписка (30 дней)", loading: "Загрузка...",
-      emptyMasters: "Вы мастер в районе Новые Анены? Станьте первым в этой категории! Оформите подписку по специальной цене 170 MDL (вместо 250 MDL) и получайте заказы клиентов 30 дней.", emptyOrders: "Активных заказов пока нет.",
+      emptyMasters: "Вы мастер в районе Новые Анены? Станьте первым в этой категории! Оформите подписку по специальной цене 170 MDL (вместо 250 MDL) и получайте заказы клиентов 30 дней.",
+      emptyOrders: "Активных заказов пока нет.",
       allCats: "Все категории услуг", allLocs: "Все населённые пункты", call: "Позвонить",
+      unlockBtn: "🔒 Показать контакты клиента (Только по подписке)",
       formTitle: "Анкета мастера", lblName: "Имя мастера *",
       lblPhone: "Номер телефона *", lblMessenger: "Viber или WhatsApp", optNone: "Только звонки",
       lblCategory: "Категория услуг *", lblLocation: "Населённый пункт района *", lblDesc: "Описание работ *",
-      miaHeader: "💳 Оплата подписки через MIA (30 дней)", miaPriceLabel: "Цена со скидкой:", copyBtn: "Копировать номер",
-      miaHint: "Переведите 170 MDL через MIA на номер +37360880713 (укажите свой номер в комментарии), затем нажмите кнопку ниже.",
-      submitBtn: "Я оплатил 170 MDL (MIA) — Опубликовать", successAlert: "Анкета опубликована на 30 дней!",
-      orderFormTitle: "Разместить заказ (Бесплатно)", lblClientName: "Ваше имя *", lblOrderDesc: "Что нужно сделать? (Описание) *",
+      miaHeader: "💳 Шаг 1: Оплата через MIA (30 дней)", miaPriceLabel: "Цена со скидкой:",
+      miaPayBtn: "📲 Оплатить 170 MDL через MIA (Копировать +37360880713)",
+      miaHint: "После перевода 170 MDL через MIA отправьте чек в Viber/WhatsApp, чтобы получить Код активации:",
+      lblCode: "🔑 Шаг 2: Введите Код активации *",
+      submitBtn: "Активировать анкету (30 дней)",
+      invalidCode: "Неверный или уже использованный код! Оплатите 170 MDL через MIA и получите код.",
+      successAlert: "Анкета активирована на 30 дней!",
+      orderFormTitle: "Разместить заказ (Бесплатно)", lblClientName: "Ваше имя *", lblOrderDesc: "Что нужно сделать? *",
       submitOrderBtn: "Опубликовать заказ бесплатно", orderSuccess: "Ваш заказ опубликован!",
-      renewTitle: "Продление подписки (+30 дней)", renewHint: "Введите ваш номер телефона для продления на 30 дней:",
-      findBtn: "Найти", notFound: "Анкета с таким номером не найдена.", activeUntil: "Активна до:",
-      expired: "Срок истёк", extendNow: "Я оплатил 170 MDL (MIA) — Продлить на 30 дней",
-      extendedOk: "Подписка продлена до "
+      renewTitle: "Продление подписки (+30 дней)", findBtn: "Найти",
+      notFound: "Анкета с таким номером не найдена.", activeUntil: "Активна до:",
+      expired: "Срок истёк", extendNow: "Продлить на 30 дней", extendedOk: "Подписка продлена до "
     }
   };
 
@@ -311,6 +353,25 @@
     if (digits.startsWith("0")) digits = "373" + digits.slice(1);
     if (!digits.startsWith("373")) digits = "373" + digits;
     return digits;
+  }
+
+  function renderProofLinks(containerId) {
+    const waUrl = proto + "wa" + ".me/37360880713";
+    document.getElementById(containerId).innerHTML = `
+      <a href="viber://chat?number=%2B37360880713">Viber (+37360880713)</a>
+      <a class="wa" href="${waUrl}" target="_blank">WhatsApp</a>
+    `;
+  }
+
+  async function verifyAndConsumeVoucher(codeStr) {
+    const cleanCode = codeStr.trim().toUpperCase();
+    if (!cleanCode) return false;
+    const q = query(collection(db, "vouchers"), where("code", "==", cleanCode), where("used", "==", false));
+    const snap = await getDocs(q);
+    if (snap.empty) return false;
+    const vDoc = snap.docs[0];
+    await updateDoc(doc(db, "vouchers", vDoc.id), { used: true, usedAt: new Date().toISOString() });
+    return true;
   }
 
   function populateSelects() {
@@ -351,6 +412,19 @@
     renderCurrentList();
   }
 
+  window.unlockOrderContacts = function() {
+    const phoneIn = prompt(currentLang === "ro" ? "Introdu numărul tău de telefon de meșter activ:" : "Введите ваш номер телефона активного мастера:");
+    if (!phoneIn) return;
+    const now = new Date().toISOString();
+    const activeMaster = allMasters.find(m => formatPhone(m.phone) === formatPhone(phoneIn) && m.expiresAt && m.expiresAt > now);
+    if (activeMaster) {
+      unlockedOrders = true;
+      renderCurrentList();
+    } else {
+      alert(currentLang === "ro" ? "Numărul nu are abonament activ! Înregistrează-te sau prelungește abonamentul." : "У этого номера нет активной подписки! Оформите или продлите подписку.");
+    }
+  };
+
   function renderCards(items, isOrder) {
     const grid = document.getElementById("mainGrid");
     const selCat = document.getElementById("filterCategory").value;
@@ -364,7 +438,7 @@
       return true;
     });
 
-        if (filtered.length === 0) {
+    if (filtered.length === 0) {
       if (isOrder) {
         grid.innerHTML = `<div class="empty">${i18n[currentLang].emptyOrders}</div>`;
       } else {
@@ -373,7 +447,6 @@
       return;
     }
 
-
     grid.innerHTML = filtered.map(item => {
       const catObj = categories.find(c => c.id === item.category);
       const catName = catObj ? catObj[currentLang] : item.category;
@@ -381,11 +454,17 @@
       const waLink = proto + "wa" + ".me/" + intlPhone;
       const dateStr = item.createdAt ? new Date(item.createdAt).toLocaleDateString() : "";
 
-      let msgBtn = "";
-      if (item.messenger === "viber") msgBtn = `<a class="btn-msg" href="viber://chat?number=%2B${intlPhone}">Viber</a>`;
-      else if (item.messenger === "whatsapp") msgBtn = `<a class="btn-msg wa" href="${waLink}" target="_blank">WhatsApp</a>`;
+      let actionHtml = "";
+      if (isOrder && !unlockedOrders) {
+        actionHtml = `<button type="button" class="btn-unlock" onclick="unlockOrderContacts()">${i18n[currentLang].unlockBtn}</button>`;
+      } else {
+        let msgBtn = "";
+        if (item.messenger === "viber") msgBtn = `<a class="btn-msg" href="viber://chat?number=%2B${intlPhone}">Viber</a>`;
+        else if (item.messenger === "whatsapp") msgBtn = `<a class="btn-msg wa" href="${waLink}" target="_blank">WhatsApp</a>`;
+        actionHtml = `<a class="btn-call" href="tel:+${intlPhone}">${i18n[currentLang].call}</a>${msgBtn}`;
+      }
 
-      return `<div class="card"><div><div class="badge-row"><span class="badge ${isOrder ? 'order' : ''}">${catName}</span><span class="badge loc">${item.location}</span></div><div class="master-name">${item.name}</div>${isOrder ? `<div class="date-small">${dateStr}</div>` : ''}<div class="master-desc">${item.description}</div></div><div class="actions"><a class="btn-call" href="tel:+${intlPhone}">${i18n[currentLang].call}</a>${msgBtn}</div></div>`;
+      return `<div class="card"><div><div class="badge-row"><span class="badge ${isOrder ? 'order' : ''}">${catName}</span><span class="badge loc">${item.location}</span></div><div class="master-name">${item.name}</div>${isOrder ? `<div class="date-small">${dateStr}</div>` : ''}<div class="master-desc">${item.description}</div></div><div class="actions">${actionHtml}</div></div>`;
     }).join("");
   }
 
@@ -412,7 +491,7 @@
   document.getElementById("filterLocation").addEventListener("change", renderCurrentList);
 
   const modal = document.getElementById("modalBackdrop");
-  document.getElementById("openFormBtn").addEventListener("click", () => modal.style.display = "block");
+  document.getElementById("openFormBtn").addEventListener("click", () => { renderProofLinks("proofLinksBox"); modal.style.display = "block"; });
   document.getElementById("closeModalBtn").addEventListener("click", () => modal.style.display = "none");
 
   const orderModal = document.getElementById("orderBackdrop");
@@ -423,9 +502,12 @@
     e.preventDefault();
     const btn = document.getElementById("submitBtn");
     btn.disabled = true;
-    const expDate = new Date();
-    expDate.setDate(expDate.getDate() + 30);
     try {
+      const ok = await verifyAndConsumeVoucher(document.getElementById("fCode").value);
+      if (!ok) { alert(i18n[currentLang].invalidCode); btn.disabled = false; return; }
+
+      const expDate = new Date();
+      expDate.setDate(expDate.getDate() + 30);
       await addDoc(collection(db, "masters"), {
         name: document.getElementById("fName").value.trim(), phone: formatPhone(document.getElementById("fPhone").value.trim()),
         messenger: document.getElementById("fMessenger").value, category: document.getElementById("fCategory").value,
@@ -474,9 +556,13 @@
     const exp = found.expiresAt ? new Date(found.expiresAt) : now;
     const statusText = exp < now ? `<span style="color:#b91c1c;font-weight:700;">${i18n[currentLang].expired}</span>` : `<span style="color:#047857;font-weight:700;">${i18n[currentLang].activeUntil} ${exp.toLocaleDateString()}</span>`;
 
-    resBox.innerHTML = `<div class="found-card"><div style="font-weight:700; font-size:16px;">${found.name} (${found.location})</div><div style="font-size:13px; margin: 6px 0 12px;">${statusText}</div><div class="mia-card" style="margin: 10px 0;"><div class="mia-title">${i18n[currentLang].miaHeader}</div><div class="price-line"><span>${i18n[currentLang].miaPriceLabel}</span><span class="old-price">250 MDL</span><span class="new-price">170 MDL</span></div><div class="mia-row"><span>+37360880713</span><button type="button" class="copy-btn" onclick="copyMiaPhone(this)">${i18n[currentLang].copyBtn}</button></div><div class="mia-note">${i18n[currentLang].miaHint}</div></div><button type="button" class="submit-btn" id="confirmExtendBtn">${i18n[currentLang].extendNow}</button></div>`;
+    resBox.innerHTML = `<div class="found-card"><div style="font-weight:700; font-size:16px;">${found.name} (${found.location})</div><div style="font-size:13px; margin: 6px 0 12px;">${statusText}</div><div class="mia-card"><div class="mia-title">${i18n[currentLang].miaHeader}</div><div class="price-line"><span>${i18n[currentLang].miaPriceLabel}</span><span class="old-price">250 MDL</span><span class="new-price">170 MDL</span></div><button type="button" class="mia-pay-btn" onclick="openMiaPayment(this)">${i18n[currentLang].miaPayBtn}</button><div class="mia-note">${i18n[currentLang].miaHint}</div><div class="proof-links" id="renewProofBox"></div></div><div class="form-group"><label>${i18n[currentLang].lblCode}</label><input type="text" id="renewCodeInput" class="code-input" placeholder="ANENI-XXXX"></div><button type="button" class="submit-btn" id="confirmExtendBtn">${i18n[currentLang].extendNow}</button></div>`;
+    renderProofLinks("renewProofBox");
 
     document.getElementById("confirmExtendBtn").addEventListener("click", async () => {
+      const ok = await verifyAndConsumeVoucher(document.getElementById("renewCodeInput").value);
+      if (!ok) { alert(i18n[currentLang].invalidCode); return; }
+
       const newExp = new Date(exp > now ? exp : now);
       newExp.setDate(newExp.getDate() + 30);
       await updateDoc(doc(db, "masters", found.id), { expiresAt: newExp.toISOString(), active: true });
@@ -484,6 +570,37 @@
       renewModal.style.display = "none";
       await loadAllData();
     });
+  });
+
+  const adminModal = document.getElementById("adminBackdrop");
+  document.getElementById("openAdminBtn").addEventListener("click", () => adminModal.style.display = "block");
+  document.getElementById("closeAdminBtn").addEventListener("click", () => adminModal.style.display = "none");
+
+  async function loadVouchers() {
+    const snap = await getDocs(collection(db, "vouchers"));
+    const list = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.used === b.used ? 0 : a.used ? 1 : -1));
+    document.getElementById("codesList").innerHTML = list.map(v => `
+      <div class="voucher-item">
+        <span style="font-weight:800; ${v.used ? 'text-decoration:line-through;color:#94a3b8;' : 'color:#065f46;'}">${v.code}</span>
+        ${v.used ? '<span style="font-size:12px;color:#ef4444;">Folosit</span>' : `<button type="button" class="copy-btn" onclick="navigator.clipboard.writeText('${v.code}');this.textContent='✓ Copiat'">Copiază</button>`}
+      </div>
+    `).join("");
+  }
+
+  document.getElementById("adminLoginBtn").addEventListener("click", async () => {
+    if (document.getElementById("adminPassInput").value === ADMIN_PASS) {
+      document.getElementById("adminLoginBox").style.display = "none";
+      document.getElementById("adminPanelBox").style.display = "block";
+      await loadVouchers();
+    } else { alert("Parolă greșită!"); }
+  });
+
+  document.getElementById("genCodesBtn").addEventListener("click", async () => {
+    for (let i = 0; i < 10; i++) {
+      const rnd = Math.floor(1000 + Math.random() * 9000);
+      await addDoc(collection(db, "vouchers"), { code: "ANENI-" + rnd, used: false, createdAt: new Date().toISOString() });
+    }
+    await loadVouchers();
   });
 
   applyLanguage();
