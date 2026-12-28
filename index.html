@@ -244,7 +244,7 @@
       heroMasterSub: "Primește clienți din tot raionul (30 zile)",
       tabMasters: "👷 Catalog Meșteri", tabOrders: "📋 Comenzi Clienți",
       renewBtn: "↻ Abonament (30 zile)", loading: "Se încarcă...",
-      emptyMasters: "Nu au fost găsiți meșteri activi.", emptyOrders: "Nu sunt comenzi active momentan.",
+      emptyMasters: "Ești meșter în raionul Anenii Noi? Fii primul în această categorie! Activează-ți abonamentul la preț special de 170 MDL (în loc de 250 MDL) și primește clienți timp de 30 de zile.", emptyOrders: "Nu sunt comenzi active momentan.",
       allCats: "Toate categoriile", allLocs: "Toate localitățile", call: "Sună",
       formTitle: "Adaugă profil de meșter", lblName: "Numele meșterului *",
       lblPhone: "Număr de telefon *", lblMessenger: "Viber sau WhatsApp", optNone: "Doar apel telefonic",
@@ -268,7 +268,7 @@
       heroMasterSub: "Получайте заказы по всему району (30 дней)",
       tabMasters: "👷 Каталог мастеров", tabOrders: "📋 Заказы клиентов",
       renewBtn: "↻ Подписка (30 дней)", loading: "Загрузка...",
-      emptyMasters: "Активных мастеров пока нет.", emptyOrders: "Активных заказов пока нет.",
+      emptyMasters: "Вы мастер в районе Новые Анены? Станьте первым в этой категории! Оформите подписку по специальной цене 170 MDL (вместо 250 MDL) и получайте заказы клиентов 30 дней.", emptyOrders: "Активных заказов пока нет.",
       allCats: "Все категории услуг", allLocs: "Все населённые пункты", call: "Позвонить",
       formTitle: "Анкета мастера", lblName: "Имя мастера *",
       lblPhone: "Номер телефона *", lblMessenger: "Viber или WhatsApp", optNone: "Только звонки",
@@ -364,10 +364,15 @@
       return true;
     });
 
-    if (filtered.length === 0) {
-      grid.innerHTML = `<div class="empty">${isOrder ? i18n[currentLang].emptyOrders : i18n[currentLang].emptyMasters}</div>`;
+        if (filtered.length === 0) {
+      if (isOrder) {
+        grid.innerHTML = `<div class="empty">${i18n[currentLang].emptyOrders}</div>`;
+      } else {
+        grid.innerHTML = `<div class="empty" style="background:#fff; border:2px dashed #93c5fd; padding:28px 18px;"><div style="font-size:16px; font-weight:700; color:#1e3a8a; margin-bottom:14px;">${i18n[currentLang].emptyMasters}</div><button type="button" class="submit-btn" style="max-width:300px;" onclick="document.getElementById('openFormBtn').click()">${i18n[currentLang].heroMasterTitle}</button></div>`;
+      }
       return;
     }
+
 
     grid.innerHTML = filtered.map(item => {
       const catObj = categories.find(c => c.id === item.category);
